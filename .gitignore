@@ -1,0 +1,71 @@
+# Node dependencies
+node_modules
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/env/
+.venv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Cache
+.pytest_cache/
+.coverage
+htmlcov/
+.cache
+.eslintcache
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database & Data
+*.sqlite
+*.sqlite3
+*.db
+backend/data/*.db
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Scratch and temporary scripts
+scratch/
+
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+

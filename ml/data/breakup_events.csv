@@ -1,0 +1,14 @@
+# TODO: Extend this catalog from full ESA DISCOSWEB and Space-Track SATCAT fragmentation records
+norad_id,event_date,source
+25730,2007-01-11,Fengyun-1C ASAT Test (CelesTrak / 18th SDS)
+22675,2009-02-10,Cosmos 2251 / Iridium 33 Collision (18th SDS)
+24946,2009-02-10,Iridium 33 / Cosmos 2251 Collision (18th SDS)
+13552,2021-11-15,Cosmos 1408 ASAT Test (18th SDS)
+16615,1986-11-13,Ariane-1 H10 Upper Stage Rocket Body Breakup (ESA DISCOS)
+25407,2007-02-14,SL-16 Zenit-2 Rocket Body Fragmentation (NASA ODPO)
+38746,2012-10-16,Briz-M Auxiliary Propellant Tank Rocket Body Breakup (NASA ODPO)
+28931,2015-02-03,DMSP-F13 Battery Thermal Runaway Fragmentation (18th SDS)
+37756,2020-05-08,Fregat-SB Propellant Tank Rocket Body Breakup (18th SDS)
+49863,2022-11-12,Long March 6A (CZ-6A) Y2 Rocket Body Breakup (18th SDS)
+39186,2024-06-26,Resurs-P1 Fragmentation Event (18th SDS)
+60384,2024-08-06,Long March 6A Upper Stage Deflagration (18th SDS)

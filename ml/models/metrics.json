@@ -1,0 +1,103 @@
+{
+  "model_version": "astrea-xgb-if-v1.0",
+  "trained_at_utc": "2026-12-10T19:14:39.709993Z",
+  "split_strategy": "chronological (train < 2020-01-01, test >= 2020-01-01)",
+  "train_date_range": {
+    "min": "2006-07-01T00:00:00+00:00",
+    "max": "2019-12-01T00:00:00+00:00"
+  },
+  "test_date_range": {
+    "min": "2020-01-01T00:00:00+00:00",
+    "max": "2025-05-01T00:00:00+00:00"
+  },
+  "train_rows": 2360,
+  "test_rows": 1445,
+  "train_positives": 31,
+  "train_negatives": 2329,
+  "test_positives": 27,
+  "test_negatives": 1418,
+  "scale_pos_weight": 75.129,
+  "pr_auc": 0.8965,
+  "roc_auc": 0.9882,
+  "recall_at_top_5pct": 0.9259,
+  "chosen_threshold": 0.25,
+  "confusion_matrix": {
+    "labels": [
+      "no_breakup_90d (0)",
+      "breakup_90d (1)"
+    ],
+    "matrix": [
+      [
+        1414,
+        4
+      ],
+      [
+        4,
+        23
+      ]
+    ],
+    "tn": 1414,
+    "fp": 4,
+    "fn": 4,
+    "tp": 23
+  },
+  "anomaly_detector": {
+    "algorithm": "IsolationForest",
+    "trained_on": "non-breakup train snapshots (label == 0)",
+    "test_flagged_gt_0_8": 91
+  },
+  "features": [
+    "altitude_km",
+    "eccentricity",
+    "inclination",
+    "bstar",
+    "bstar_30d_change",
+    "mean_motion_drift_30d",
+    "object_type",
+    "age_years",
+    "rcs_size",
+    "shell_density"
+  ],
+  "global_shap_importance": [
+    {
+      "feature": "mean_motion_drift_30d",
+      "mean_abs_shap": 5.3231
+    },
+    {
+      "feature": "bstar_30d_change",
+      "mean_abs_shap": 1.23646
+    },
+    {
+      "feature": "eccentricity",
+      "mean_abs_shap": 0.72145
+    },
+    {
+      "feature": "inclination",
+      "mean_abs_shap": 0.61382
+    },
+    {
+      "feature": "bstar",
+      "mean_abs_shap": 0.40266
+    },
+    {
+      "feature": "altitude_km",
+      "mean_abs_shap": 0.23721
+    },
+    {
+      "feature": "age_years",
+      "mean_abs_shap": 0.12479
+    },
+    {
+      "feature": "object_type",
+      "mean_abs_shap": 0.10386
+    },
+    {
+      "feature": "shell_density",
+      "mean_abs_shap": 0.04397
+    },
+    {
+      "feature": "rcs_size",
+      "mean_abs_shap": 0.0149
+    }
+  ]
+}

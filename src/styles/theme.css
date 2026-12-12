@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #050811;
+  --bg-navy: #091122;
+  --bg-navy-vignette: #0f1c33;
+  
+  --navy-map: #0f1f38;
+  --navy-surface: #14223d;
+  --navy-card: #0b1528;
+
+  --paper: #EDE9E0;
+  --paper-border: #D8D2C4;
+  --paper-shadow: rgba(3, 6, 14, 0.45);
+  --paper-dark: #E2DBD0;
+
+  --accent-red: #E23821;
+  --accent-red-hover: #C82D18;
+  --accent-gold: #E5AC44;
+  --accent-green: #10B981;
+  --accent-blue: #38BDF8;
+
+  --text-hi: #F8FAFC;
+  --text-mid: #94A3B8;
+  --text-ink: #1B1F2A;
+  --text-ink-muted: #605855;
+}
+
+/* Background Space Vignette */
+.table-vignette {
+  background: radial-gradient(ellipse at 50% 20%, #0e1e36 0%, #081120 50%, #04070e 100%);
+}
+
+/* Tactical Glassmorphic Panels */
+.glass-panel {
+  background: rgba(11, 20, 38, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-elevated {
+  background: rgba(14, 25, 48, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.05);
+}
+
+/* Glowing Accent Borders */
+.border-glow-cyan {
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.border-glow-red {
+  border: 1px solid rgba(226, 56, 33, 0.5);
+  box-shadow: 0 0 18px rgba(226, 56, 33, 0.25);
+}
+
+/* Paper Fold / Dog-Ear Corners */
+.dog-ear-tr {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  position: relative;
+}
+.dog-ear-tr::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.15);
+  border-bottom-left-radius: 2px;
+  box-shadow: -1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Washi Tape Strip Effect */
+.washi-tape {
+  background: rgba(240, 235, 222, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+  position: relative;
+}
+.washi-tape::before,
+.washi-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+.washi-tape::before {
+  left: -2px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+}
+.washi-tape::after {
+  right: -2px;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+}
+
+/* Washi Tag Chips with torn ends */
+.washi-chip {
+  background-color: var(--paper);
+  color: var(--text-ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+}
+
+/* Ribbon Flag Badge */
+.ribbon-banner {
+  background: linear-gradient(135deg, #E23821 0%, #C82D18 100%);
+  color: #FFFFFF;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 18px;
+  box-shadow: 0 4px 16px rgba(226, 56, 33, 0.35);
+  transform: rotate(-2.5deg);
+}
+.ribbon-banner::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: inherit;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.ribbon-banner::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Paper Card Shadow */
+.paper-card {
+  background-color: var(--paper);
+  color: var(--text-ink);
+  box-shadow: 0 10px 30px var(--paper-shadow), 0 2px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--paper-border);
+}
+
+/* Custom Tactical Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #060A14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2B47;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
+
+/* Custom Aesthetic Range Slider */
+input[type="range"].tactical-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].tactical-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #162C4E 0%, #1E3A66 100%);
+  height: 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+input[type="range"].tactical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  background: #E23821;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(226, 56, 33, 0.7);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type="range"].tactical-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(226, 56, 33, 0.9);
+}
+
+/* Subtle Film Grain */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.032;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}

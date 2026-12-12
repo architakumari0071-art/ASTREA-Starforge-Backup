@@ -1,0 +1,28 @@
+{
+  "dataset_mode": "reduced",
+  "reduced": true,
+  "source_note": "CelesTrak GP + historical seed catalog (fallback mode; Space-Track credentials not set)",
+  "total_rows": 3805,
+  "positive_rows": 58,
+  "negative_rows": 3747,
+  "positive_rate": 0.015243,
+  "unique_objects": 30,
+  "breakup_events_in_csv": 12,
+  "date_range": {
+    "min": "2006-07-01T00:00:00+00:00",
+    "max": "2025-05-01T00:00:00+00:00"
+  },
+  "feature_columns": [
+    "altitude_km",
+    "eccentricity",
+    "inclination",
+    "bstar",
+    "bstar_30d_change",
+    "mean_motion_drift_30d",
+    "object_type",
+    "age_years",
+    "rcs_size",
+    "shell_density"
+  ],
+  "generated_at_utc": "2026-12-10T19:14:37.256870Z"
+}

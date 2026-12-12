@@ -1,0 +1,8 @@
+xgboost==3.4.1
+scikit-learn==1.10.0
+shap==0.54.1
+pandas==3.1.2
+pyarrow==26.0.1
+joblib==1.6.0
+httpx>=0.24.0
+numpy>=1.22.0

@@ -1,0 +1,18 @@
+# Exclude large development & reference assets from serverless bundle
+reference/
+public/landing-pages/
+public/astrea_presentation_screenshots.zip
+ml/data/raw/
+ml/data/*.parquet
+ml/models/*.joblib
+.git
+.github
+tests/
+backend/tests/
+docker-compose.yml
+Dockerfile
+backend/Dockerfile
+nginx.conf
+DECISIONS.md
+SETUP.md
+DEPLOYMENT.md

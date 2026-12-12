@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StarForge — Orbital Debris Breakup Risk Monitor</title>
+<meta name="description" content="An open, live, end-to-end pipeline modeling kinetic satellite breakups, multi-day SGP4 debris clouds, and close-approach risks to operational satellites.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e0231c'/%3E%3Cpath d='M4 16 L28 16' stroke='%23dfe7e0' stroke-width='1.5' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="secret-pathways-assets/fonts.css">
+<style>
+:root{
+  --ink:#05070a;
+  --ink-2:#090d14;
+  --ink-3:#101724;
+  --bone:#dfe7e0;
+  --bone-dim:#9ba6a0;
+  --muted:#5a6861;
+  --line:rgba(223,231,224,.13);
+  --line-soft:rgba(223,231,224,.07);
+  --vermilion:#e0231c;
+  --ember:#ff4d2e;
+  --gold:#d4a63a;
+  --cyan:#38bdf8;
+  --emerald:#10b981;
+  --pad:clamp(20px, 3.4vw, 56px);
+  --nav-h:84px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:'Onest',system-ui,-apple-system,sans-serif;
+  font-weight:300; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{ background:var(--vermilion); color:#fff; }
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#gl{
+  position:fixed; inset:0; width:100%; height:100%;
+  display:block; z-index:0; background:#05070a;
+}
+#vignette{
+  position:fixed; inset:0; z-index:5; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%, transparent 35%, rgba(2,4,8,.75) 100%);
+}
+#scanline{
+  position:fixed; inset:0; z-index:6; pointer-events:none;
+  background:linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size:100% 3px, 6px 100%; opacity:0.4;
+}
+
+.nav{
+  position:fixed; top:0; left:0; width:100%; height:var(--nav-h); z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--pad);
+  background:linear-gradient(180deg, rgba(5,7,10,.85) 0%, rgba(5,7,10,0) 100%);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{
+  display:flex; align-items:center; gap:12px; font-weight:600; letter-spacing:0.18em;
+  font-size:14px; text-transform:uppercase;
+}
+.brand-dot{
+  width:8px; height:8px; border-radius:50%; background:var(--vermilion);
+  box-shadow:0 0 10px var(--vermilion);
+  animation:pulse 2s infinite ease-in-out;
+}
+@keyframes pulse{
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.nav-actions{
+  display:flex; align-items:center; gap:16px;
+}
+.btn-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--vermilion); color:#fff;
+  padding:10px 22px; border-radius:4px;
+  font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  transition:all 0.25s var(--ease);
+  box-shadow:0 4px 18px rgba(224,35,28,.4);
+}
+.btn-cta:hover{
+  background:#ff3329; transform:translateY(-1px); box-shadow:0 6px 24px rgba(224,35,28,.6);
+}
+.btn-ghost{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(223,231,224,.06); color:var(--bone);
+  border:1px solid var(--line);
+  padding:9px 18px; border-radius:4px;
+  font-size:12px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{
+  background:rgba(223,231,224,.12); border-color:var(--bone-dim);
+}
+
+.page{
+  position:relative; z-index:10; pointer-events:none;
+}
+.chapter{
+  min-height:100vh; padding:calc(var(--nav-h) + 40px) var(--pad) 80px;
+  display:flex; flex-direction:column; justify-content:center;
+  pointer-events:none;
+}
+.chapter-content{
+  max-width:680px; pointer-events:auto;
+  background:rgba(5, 7, 10, 0.65);
+  backdrop-filter:blur(16px);
+  padding:40px; border-radius:8px;
+  border:1px solid var(--line);
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+}
+.badge-tag{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; font-family:'JetBrains Mono', monospace; font-weight:600;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--vermilion); background:rgba(224,35,28,.12);
+  padding:4px 10px; border-radius:3px; border:1px solid rgba(224,35,28,.3);
+  margin-bottom:18px;
+}
+.h-hero{
+  font-size:clamp(32px, 4.2vw, 56px); line-height:1.08;
+  font-weight:700; letter-spacing:-0.02em; margin:0 0 20px;
+  color:var(--bone); text-transform:uppercase;
+}
+.h-hero span{ color:var(--vermilion); }
+.body-lead{
+  font-size:clamp(15px, 1.2vw, 18px); line-height:1.68;
+  color:var(--bone-dim); margin-bottom:30px; font-weight:300;
+}
+.stats-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;
+  margin-top:24px; padding-top:24px; border-top:1px solid var(--line-soft);
+}
+.stat-box{ text-align:left; }
+.stat-val{ font-size:24px; font-weight:600; font-family:'JetBrains Mono', monospace; color:var(--bone); }
+.stat-val span{ font-size:13px; color:var(--vermilion); }
+.stat-label{ font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-top:4px; }
+
+.telemetry-card{
+  background:rgba(16, 23, 36, 0.7);
+  border:1px solid rgba(56, 189, 248, 0.2);
+  border-radius:6px; padding:18px; margin-top:24px;
+  font-family:'JetBrains Mono', monospace; font-size:12px;
+}
+.telemetry-header{
+  display:flex; justify-content:space-between; align-items:center;
+  color:var(--cyan); border-bottom:1px solid rgba(56, 189, 248, 0.15);
+  padding-bottom:8px; margin-bottom:10px; font-weight:600; letter-spacing:0.1em;
+}
+.telemetry-row{
+  display:flex; justify-content:space-between; margin-bottom:6px; color:#cbd5e1;
+}
+.telemetry-row span:first-child{ color:var(--muted); }
+
+.scroll-indicator{
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:10px; font-family:'JetBrains Mono', monospace; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--muted); z-index:40; pointer-events:none;
+}
+.scroll-mouse{
+  width:20px; height:32px; border:1px solid var(--muted); border-radius:12px;
+  position:relative;
+}
+.scroll-mouse::after{
+  content:''; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:2px; height:6px; background:var(--vermilion); border-radius:1px;
+  animation:scrollBob 1.6s infinite ease-in-out;
+}
+@keyframes scrollBob{
+  0% { transform:translate(-50%, 0); opacity:1; }
+  100% { transform:translate(-50%, 12px); opacity:0; }
+}
+
+@media(max-width:768px){
+  .stats-grid{ grid-template-columns:1fr; }
+  .chapter-content{ padding:24px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+<div id="vignette"></div>
+<div id="scanline"></div>
+
+<header class="nav">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <span>STARFORGE // DEBRIS MONITOR</span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="toggleAudio()" id="audioBtn">AUDIO [OFF]</button>
+    <button class="btn-cta" onclick="launchConsole()">LAUNCH CONSOLE &rarr;</button>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Chapter 1 -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-content">
+      <div class="badge-tag">PHASE 01 // ORBITAL EVENT HORIZON</div>
+      <h1 class="h-hero">A BREAKUP, <span>FOLDED INTO A MAP</span></h1>
+      <p class="body-lead">
+        When a satellite shatters in Low Earth Orbit, it scatters thousands of lethal hypervelocity fragments across dozens of intersecting orbital planes. Operators find the science trapped in research papers. We built the live, auditable web monitor.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">485 <span>KM</span></div>
+          <div class="stat-label">Cosmos 1408 Altitude</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1,750 <span>KG</span></div>
+          <div class="stat-label">Parent Target Mass</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">&gt;1,500 <span>FRAG</span></div>
+          <div class="stat-label">Trackable Debris</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-content">
+      <div class="badge-tag">PHASE 02 // DYNAMICS & PROPAGATION</div>
+      <h2 class="h-hero">NASA SBM <span>CLOUD EXPANSION</span></h2>
+      <p class="body-lead">
+        Fragments are generated from the physical power-law size distribution and area-to-mass ratios of the NASA Standard Breakup Model. Each fragment's osculating delta-v impulse is translated into secular SGP4 mean elements for multi-day orbital propagation.
+      </p>
+      <div class="telemetry-card">
+        <div class="telemetry-header">
+          <span>LIVE DEBRIS DISPERSION MODEL</span>
+          <span>SGP4 · WGS72</span>
+        </div>
+        <div class="telemetry-row"><span>MODEL ENGINE:</span><span>NASA Standard Breakup (2001 Rev)</span></div>
+        <div class="telemetry-row"><span>Lc DISTRIBUTION:</span><span>Power Law N(Lc) ~ Lc^(-1.71)</span></div>
+        <div class="telemetry-row"><span>DELTA-V IMPULSE:</span><span>Log-Normal conditioned on A/M</span></div>
+        <div class="telemetry-row"><span>SATELLITE CATALOG:</span><span>CelesTrak GP/TLE Live Sync</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-content">
+      <div class="badge-tag">PHASE 03 // ACTIVE CONSTELLATION RISK</div>
+      <h2 class="h-hero">CRITICAL <span>CROSSING DETECTION</span></h2>
+      <p class="body-lead">
+        As the debris torus dilates, it intersects high-density constellations and manned habitats. Spacecraft like the International Space Station, Starlink, Sentinel-1A, and PlanetScope are scanned on a 60-second time grid.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">&lt; 15 <span>KM</span></div>
+          <div class="stat-label">Miss Distance Threshold</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">60 <span>SEC</span></div>
+          <div class="stat-label">Temporal Grid Step</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">cKDTree</div>
+          <div class="stat-label">O(N log M) Partitioning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-content">
+      <div class="badge-tag">PHASE 04 // CONTINUOUS RANKING</div>
+      <h2 class="h-hero">RISK SCORE <span>VS BASELINE</span></h2>
+      <p class="body-lead">
+        Traditional operators rely on blunt "flag anything within 25 km" rules. Our continuous multi-factor algorithm integrates minimum miss distance and cumulative fragment encounter density to eliminate false alarms and prioritize emergency thruster firings.
+      </p>
+      <div class="telemetry-card">
+        <div class="telemetry-header">
+          <span>RANKING FORMULA AUDIT</span>
+          <span>TRANSPARENT SPEC</span>
+        </div>
+        <div class="telemetry-row"><span>SCORE EQ:</span><span>100 · [ 0.7·e^(-d/25) + 0.3·log(1+N) ]</span></div>
+        <div class="telemetry-row"><span>OUTPUT BRIEF:</span><span>Deterministic Templated Conjunction Brief</span></div>
+        <div class="telemetry-row"><span>EVAL BENCH:</span><span>Cosmos 1408 & Fengyun 1C Validation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 5 -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-content">
+      <div class="badge-tag">PHASE 05 // MISSION CONTROL CONSOLE</div>
+      <h2 class="h-hero">ENTER <span>LIVE SIMULATOR</span></h2>
+      <p class="body-lead">
+        Transition to the interactive 3D Mission Control Console. Scrutinize the animated fragment cloud over 5 days, scrub the time slider, inspect ranked satellites, and download operational conjunction briefs.
+      </p>
+      <div style="display:flex; gap:16px; margin-top:20px;">
+        <button class="btn-cta" onclick="launchConsole()" style="padding:14px 28px; font-size:13px;">ENTER MISSION CONTROL &rarr;</button>
+        <button class="btn-ghost" onclick="window.scrollTo({top:0, behavior:'smooth'})">&uarr; TOP</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="scroll-indicator">
+  <div class="scroll-mouse"></div>
+  <span>SCROLL ORBIT</span>
+</div>
+
+<script src="secret-pathways-assets/three.min.js"></script>
+<script>
+// =========================================================================
+// THREE.JS SPACE & ORBITAL DEBRIS CANVAS
+// =========================================================================
+const canvas = document.getElementById('gl');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05070a, 0.0004);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50000);
+camera.position.set(0, 400, 1800);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x223344, 1.2);
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xfff8f0, 2.5);
+sunLight.position.set(2000, 1200, 1500);
+scene.add(sunLight);
+
+// Earth Mesh
+const earthRadius = 600;
+const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 64);
+const earthMat = new THREE.MeshPhongMaterial({
+  color: 0x12233f,
+  emissive: 0x050a14,
+  specular: 0x336699,
+  shininess: 15,
+  wireframe: false
+});
+const earth = new THREE.Mesh(earthGeo, earthMat);
+scene.add(earth);
+
+// Earth Wireframe Grid Overlay
+const earthWireGeo = new THREE.SphereGeometry(earthRadius + 1.5, 32, 32);
+const earthWireMat = new THREE.MeshBasicMaterial({
+  color: 0x38bdf8,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.12
+});
+const earthWire = new THREE.Mesh(earthWireGeo, earthWireMat);
+scene.add(earthWire);
+
+// Atmosphere Glow Rim
+const atmoGeo = new THREE.SphereGeometry(earthRadius + 25, 48, 48);
+const atmoMat = new THREE.MeshBasicMaterial({
+  color: 0x38bdf8,
+  transparent: true,
+  opacity: 0.15,
+  side: THREE.BackSide
+});
+const atmo = new THREE.Mesh(atmoGeo, atmoMat);
+scene.add(atmo);
+
+// Starfield
+const starCount = 2000;
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount * 3; i += 3) {
+  starPos[i] = (Math.random() - 0.5) * 12000;
+  starPos[i+1] = (Math.random() - 0.5) * 12000;
+  starPos[i+2] = (Math.random() - 0.5) * 12000;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const starMat = new THREE.PointsMaterial({ color: 0x9ba6a0, size: 2.2, transparent: true, opacity: 0.8 });
+const stars = new THREE.Points(starGeo, starMat);
+scene.add(stars);
+
+// Orbit Rings
+function createOrbitRing(radius, incDeg, color, opacity = 0.4) {
+  const points = [];
+  const segs = 128;
+  for (let i = 0; i <= segs; i++) {
+    const th = (i / segs) * Math.PI * 2;
+    points.push(new THREE.Vector3(Math.cos(th) * radius, 0, Math.sin(th) * radius));
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(points);
+  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity });
+  const line = new THREE.Line(geo, mat);
+  line.rotation.x = (incDeg * Math.PI) / 180;
+  return line;
+}
+const parentOrbit = createOrbitRing(earthRadius + 120, 82.5, 0xe0231c, 0.6); // Cosmos 1408
+const issOrbit = createOrbitRing(earthRadius + 85, 51.6, 0x38bdf8, 0.35);    // ISS
+const leoConstellation = createOrbitRing(earthRadius + 140, 53.0, 0xd4a63a, 0.3); // Starlink
+scene.add(parentOrbit);
+scene.add(issOrbit);
+scene.add(leoConstellation);
+
+// Debris Fragment Cloud (Instanced Particle System)
+const fragCount = 1800;
+const fragGeo = new THREE.BufferGeometry();
+const fragPositions = new Float32Array(fragCount * 3);
+const fragBaseOrbits = [];
+
+for (let i = 0; i < fragCount; i++) {
+  const r = earthRadius + 120 + (Math.random() - 0.5) * 50;
+  const inc = (82.5 + (Math.random() - 0.5) * 12) * Math.PI / 180;
+  const raan = Math.random() * Math.PI * 2;
+  const speed = 0.005 + (Math.random() - 0.5) * 0.003;
+  const phase = Math.random() * Math.PI * 2;
+  const dvSpread = (Math.random() - 0.5) * 60;
+  fragBaseOrbits.push({ r, inc, raan, speed, phase, dvSpread });
+
+  fragPositions[i * 3] = r * Math.cos(phase);
+  fragPositions[i * 3 + 1] = r * Math.sin(phase) * Math.sin(inc);
+  fragPositions[i * 3 + 2] = r * Math.sin(phase) * Math.cos(inc);
+}
+fragGeo.setAttribute('position', new THREE.BufferAttribute(fragPositions, 3));
+const fragMat = new THREE.PointsMaterial({
+  color: 0xff4d2e,
+  size: 3.8,
+  transparent: true,
+  opacity: 0.95
+});
+const debrisCloud = new THREE.Points(fragGeo, fragMat);
+scene.add(debrisCloud);
+
+// Scroll-driven camera and scene evolution
+let scrollProgress = 0;
+function onScroll() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+function resize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+window.addEventListener('resize', resize);
+
+// Animation Loop
+let clock = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  clock += 0.01;
+
+  // Earth rotation
+  earth.rotation.y += 0.0008;
+  earthWire.rotation.y += 0.0008;
+
+  // Camera scroll interpolation
+  const targetCamY = 400 - scrollProgress * 300;
+  const targetCamZ = 1800 - scrollProgress * 650;
+  const targetCamX = Math.sin(scrollProgress * Math.PI) * 450;
+  camera.position.x += (targetCamX - camera.position.x) * 0.05;
+  camera.position.y += (targetCamY - camera.position.y) * 0.05;
+  camera.position.z += (targetCamZ - camera.position.z) * 0.05;
+  camera.lookAt(0, 0, 0);
+
+  // Update debris cloud positions
+  const posArr = fragGeo.attributes.position.array;
+  const dispersionFactor = 1.0 + scrollProgress * 2.5; // Expands along scroll chapters
+  for (let i = 0; i < fragCount; i++) {
+    const o = fragBaseOrbits[i];
+    const th = o.phase + clock * o.speed * 8.0;
+    const currentR = o.r + o.dvSpread * dispersionFactor;
+    
+    // Orbital mechanics coordinate mapping
+    const x = currentR * (Math.cos(o.raan) * Math.cos(th) - Math.sin(o.raan) * Math.sin(th) * Math.cos(o.inc));
+    const y = currentR * Math.sin(th) * Math.sin(o.inc);
+    const z = currentR * (Math.sin(o.raan) * Math.cos(th) + Math.cos(o.raan) * Math.sin(th) * Math.cos(o.inc));
+
+    posArr[i * 3] = x;
+    posArr[i * 3 + 1] = y;
+    posArr[i * 3 + 2] = z;
+  }
+  fragGeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// Synthesizer Audio (Ambient Deep Space Hum)
+let audioCtx = null;
+let osc = null;
+let isAudioOn = false;
+function toggleAudio() {
+  const btn = document.getElementById('audioBtn');
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(55, audioCtx.currentTime); // Low 55Hz drone
+    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    isAudioOn = true;
+    btn.textContent = 'AUDIO [ON]';
+    btn.style.color = 'var(--vermilion)';
+  } else {
+    if (isAudioOn) {
+      audioCtx.suspend();
+      isAudioOn = false;
+      btn.textContent = 'AUDIO [OFF]';
+      btn.style.color = 'inherit';
+    } else {
+      audioCtx.resume();
+      isAudioOn = true;
+      btn.textContent = 'AUDIO [ON]';
+      btn.style.color = 'var(--vermilion)';
+    }
+  }
+}
+
+// Communication with parent React App
+function launchConsole() {
+  window.parent.postMessage({ type: 'LAUNCH_CONSOLE' }, '*');
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{reference/**,public/**,dist/**,ml/data/raw/**,ml/data/*.parquet,ml/models/*.joblib,ml/build_dataset.py,ml/train.py}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/events/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/events",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/runs/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/runs",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/docs",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

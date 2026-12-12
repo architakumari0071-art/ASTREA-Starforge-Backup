@@ -1,0 +1,2496 @@
+{
+  "model_version": "astrea-xgb-if-v1.0",
+  "generated_at_utc": "2026-12-11T17:45:23.467184Z",
+  "objects": [
+    {
+      "norad_id": 49863,
+      "name": "CZ-6A Y2 R/B",
+      "breakup_probability_90d": 0.9998,
+      "risk_level": "critical",
+      "anomaly_score": 1.0,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0013 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+1.60e-04)",
+        "Elliptical eccentricity (0.0031) crosses multiple altitude shells"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001307,
+          "shap_value": 6.4423
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.00016,
+          "shap_value": 1.1747
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.003102,
+          "shap_value": 0.1618
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.7,
+          "shap_value": -0.0784
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 0.83,
+          "shap_value": 0.0507
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 815.086,
+          "shap_value": 0.0477
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": 0.0328
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": 0.0244
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000445,
+          "shap_value": 0.02
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        }
+      ],
+      "adr_priority_score": 11197.76,
+      "mass_kg": 2800.0,
+      "shell_density": 4,
+      "altitude_km": 815.09,
+      "inclination": 98.7,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 25407,
+      "name": "SL-16 R/B (ZENIT-2)",
+      "breakup_probability_90d": 0.9998,
+      "risk_level": "critical",
+      "anomaly_score": 0.938,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0017 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+2.63e-04)",
+        "High-inclination geometry (98.8\u00b0) increases crossing velocity exposure"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.00173,
+          "shap_value": 5.7923
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.000263,
+          "shap_value": 1.0455
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.8,
+          "shap_value": 0.651
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.003179,
+          "shap_value": 0.2154
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 845.523,
+          "shap_value": 0.0937
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 9.08,
+          "shap_value": 0.0453
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": 0.0328
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 5.0,
+          "shap_value": 0.0244
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000369,
+          "shap_value": 0.02
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        }
+      ],
+      "adr_priority_score": 41491.7,
+      "mass_kg": 8300.0,
+      "shell_density": 5,
+      "altitude_km": 845.52,
+      "inclination": 98.8,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 25730,
+      "name": "FENGYUN 1C",
+      "breakup_probability_90d": 0.9998,
+      "risk_level": "critical",
+      "anomaly_score": 0.8916,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0022 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+7.90e-05)",
+        "Altitude band (859 km) overlaps high-persistence debris corridor"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.00223,
+          "shap_value": 6.4091
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 7.9e-05,
+          "shap_value": 1.0392
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 858.647,
+          "shap_value": 0.2291
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.002749,
+          "shap_value": 0.1841
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.62,
+          "shap_value": -0.0772
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 8.0,
+          "shap_value": 0.0507
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.042
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000157,
+          "shap_value": 0.0218
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 5.0,
+          "shap_value": 0.0217
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 1.0,
+          "shap_value": 0.0043
+        }
+      ],
+      "adr_priority_score": 4789.04,
+      "mass_kg": 958.0,
+      "shell_density": 5,
+      "altitude_km": 858.65,
+      "inclination": 98.62,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 60384,
+      "name": "LONG MARCH 6A R/B",
+      "breakup_probability_90d": 0.9997,
+      "risk_level": "critical",
+      "anomaly_score": 0.9034,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0014 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+8.40e-05)",
+        "Orbital inclination (89.2\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001385,
+          "shap_value": 6.4566
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 8.4e-05,
+          "shap_value": 1.1668
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 89.2,
+          "shap_value": -0.2285
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.003124,
+          "shap_value": 0.1685
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 0.58,
+          "shap_value": 0.0517
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 809.411,
+          "shap_value": 0.0475
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 7.0,
+          "shap_value": 0.0471
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": 0.0279
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000168,
+          "shap_value": 0.0207
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        }
+      ],
+      "adr_priority_score": 19594.12,
+      "mass_kg": 2800.0,
+      "shell_density": 7,
+      "altitude_km": 809.41,
+      "inclination": 89.2,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 24946,
+      "name": "IRIDIUM 33",
+      "breakup_probability_90d": 0.9997,
+      "risk_level": "critical",
+      "anomaly_score": 0.542,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0011 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+2.50e-05)",
+        "Elliptical eccentricity (0.0022) crosses multiple altitude shells"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001123,
+          "shap_value": 6.5106
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 2.5e-05,
+          "shap_value": 0.874
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.002207,
+          "shap_value": 0.2655
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 86.4,
+          "shap_value": -0.1978
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 6.0,
+          "shap_value": 0.0541
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0494
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 8.1e-05,
+          "shap_value": 0.0322
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 12.08,
+          "shap_value": 0.0219
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 778.708,
+          "shap_value": 0.0006
+        }
+      ],
+      "adr_priority_score": 3358.99,
+      "mass_kg": 560.0,
+      "shell_density": 6,
+      "altitude_km": 778.71,
+      "inclination": 86.4,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 38746,
+      "name": "BRIZ-M R/B TANK",
+      "breakup_probability_90d": 0.9996,
+      "risk_level": "critical",
+      "anomaly_score": 1.0,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0014 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+4.81e-04)",
+        "Orbital inclination (49.9\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001439,
+          "shap_value": 6.4945
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.000481,
+          "shap_value": 1.1871
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 49.9,
+          "shap_value": -0.5291
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 680.503,
+          "shap_value": -0.0801
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 0.75,
+          "shap_value": 0.0534
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.285932,
+          "shap_value": 0.0473
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": 0.0311
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 2.0,
+          "shap_value": 0.0169
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.001558,
+          "shap_value": 0.0161
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        }
+      ],
+      "adr_priority_score": 4798.08,
+      "mass_kg": 2400.0,
+      "shell_density": 2,
+      "altitude_km": 680.5,
+      "inclination": 49.9,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 22675,
+      "name": "COSMOS 2251",
+      "breakup_probability_90d": 0.9996,
+      "risk_level": "critical",
+      "anomaly_score": 0.6369,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0017 rev/day)",
+        "Sharp B* drag increase over the last 30 days (+3.90e-05)",
+        "Orbital inclination (74.0\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001656,
+          "shap_value": 6.5209
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 3.9e-05,
+          "shap_value": 1.1233
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 74.04,
+          "shap_value": -0.4806
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.002659,
+          "shap_value": 0.1444
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 16.08,
+          "shap_value": -0.1068
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 6.0,
+          "shap_value": 0.0515
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0504
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 7.9e-05,
+          "shap_value": 0.0454
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0043
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 788.794,
+          "shap_value": 0.0009
+        }
+      ],
+      "adr_priority_score": 5397.84,
+      "mass_kg": 900.0,
+      "shell_density": 6,
+      "altitude_km": 788.79,
+      "inclination": 74.04,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 28931,
+      "name": "DMSP-F13",
+      "breakup_probability_90d": 0.9992,
+      "risk_level": "critical",
+      "anomaly_score": 0.4826,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0017 rev/day)",
+        "Stable B* drag coefficient over the last 30 days",
+        "High-inclination geometry (98.8\u00b0) increases crossing velocity exposure"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001667,
+          "shap_value": 5.7582
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -4e-06,
+          "shap_value": -1.074
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.8,
+          "shap_value": 0.9355
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.002623,
+          "shap_value": 0.6346
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 850.977,
+          "shap_value": 0.4296
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 20.08,
+          "shap_value": -0.1652
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.0001,
+          "shap_value": 0.0627
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0243
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 5.0,
+          "shap_value": -0.0166
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0018
+        }
+      ],
+      "adr_priority_score": 4146.68,
+      "mass_kg": 830.0,
+      "shell_density": 5,
+      "altitude_km": 850.98,
+      "inclination": 98.8,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 39186,
+      "name": "RESURS-P1",
+      "breakup_probability_90d": 0.9987,
+      "risk_level": "critical",
+      "anomaly_score": 0.871,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0022 rev/day)",
+        "Lower-persistence altitude band (355 km)",
+        "Sharp B* drag increase over the last 30 days (+3.90e-05)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.00225,
+          "shap_value": 6.5017
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 355.316,
+          "shap_value": -0.9087
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 3.9e-05,
+          "shap_value": 0.6337
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.002359,
+          "shap_value": 0.2856
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 1.0,
+          "shap_value": -0.23
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 97.3,
+          "shap_value": -0.2262
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 11.47,
+          "shap_value": 0.0482
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0257
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.003351,
+          "shap_value": 0.0204
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0022
+        }
+      ],
+      "adr_priority_score": 6491.55,
+      "mass_kg": 6500.0,
+      "shell_density": 1,
+      "altitude_km": 355.32,
+      "inclination": 97.3,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 37756,
+      "name": "FREGAT-SB TANK",
+      "breakup_probability_90d": 0.9982,
+      "risk_level": "critical",
+      "anomaly_score": 1.0,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0011 rev/day)",
+        "Lower-persistence altitude band (595 km)",
+        "Sharp B* drag increase over the last 30 days (+4.12e-04)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001119,
+          "shap_value": 6.4958
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 595.205,
+          "shap_value": -0.8638
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.000412,
+          "shap_value": 0.8307
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 51.4,
+          "shap_value": -0.5167
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 1.0,
+          "shap_value": -0.2161
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 9.33,
+          "shap_value": 0.0509
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.146171,
+          "shap_value": 0.0324
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.001251,
+          "shap_value": 0.0161
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": 0.0149
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0022
+        }
+      ],
+      "adr_priority_score": 1397.48,
+      "mass_kg": 1400.0,
+      "shell_density": 1,
+      "altitude_km": 595.21,
+      "inclination": 51.4,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 13552,
+      "name": "COSMOS 1408",
+      "breakup_probability_90d": 0.9973,
+      "risk_level": "critical",
+      "anomaly_score": 1.0,
+      "anomaly_flag": true,
+      "top_reasons": [
+        "Accelerated 30-day orbital decay drift (+0.0016 rev/day)",
+        "Lower-persistence altitude band (485 km)",
+        "Sharp B* drag increase over the last 30 days (+1.62e-04)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.001623,
+          "shap_value": 6.4159
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 484.77,
+          "shap_value": -0.8638
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.000162,
+          "shap_value": 0.8167
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 39.83,
+          "shap_value": -0.5491
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 82.57,
+          "shap_value": -0.5048
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0303
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.005018,
+          "shap_value": 0.029
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 2.0,
+          "shap_value": 0.0202
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000721,
+          "shap_value": 0.0166
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0022
+        }
+      ],
+      "adr_priority_score": 3490.55,
+      "mass_kg": 1750.0,
+      "shell_density": 2,
+      "altitude_km": 484.77,
+      "inclination": 82.57,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 43013,
+      "name": "NOAA-20",
+      "breakup_probability_90d": 0.0008,
+      "risk_level": "low",
+      "anomaly_score": 0.2397,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0002)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.000355,
+          "shap_value": -3.7724
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 1e-06,
+          "shap_value": -1.5835
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000239,
+          "shap_value": -1.0533
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.4e-05,
+          "shap_value": -0.7317
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.74,
+          "shap_value": -0.6087
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 7.0,
+          "shap_value": 0.0581
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 8.33,
+          "shap_value": 0.0466
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0241
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 823.814,
+          "shap_value": 0.0002
+        }
+      ],
+      "adr_priority_score": 14.22,
+      "mass_kg": 2540.0,
+      "shell_density": 7,
+      "altitude_km": 823.81,
+      "inclination": 98.74,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 59435,
+      "name": "STARLINK-31696",
+      "breakup_probability_90d": 0.0006,
+      "risk_level": "low",
+      "anomaly_score": 0.7848,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Orbital inclination (53.0\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.000355,
+          "shap_value": -4.3374
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -1e-06,
+          "shap_value": -1.1873
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 53.05,
+          "shap_value": -0.9874
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.00014,
+          "shap_value": -0.8627
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 550.458,
+          "shap_value": -0.3891
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 3.1e-05,
+          "shap_value": -0.1296
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 1.33,
+          "shap_value": 0.0424
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": -0.0225
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0207
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 1.0,
+          "shap_value": 0.001
+        }
+      ],
+      "adr_priority_score": 1.92,
+      "mass_kg": 800.0,
+      "shell_density": 4,
+      "altitude_km": 550.46,
+      "inclination": 53.05,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 31114,
+      "name": "COSMOS 2251 DEB-1",
+      "breakup_probability_90d": 0.0006,
+      "risk_level": "low",
+      "anomaly_score": 0.6358,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Object classification (Debris) aligns with lower baseline breakup risk",
+        "Orbital inclination (74.1\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -0.000163,
+          "shap_value": -5.7447
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 2.0,
+          "shap_value": -1.2063
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 74.1,
+          "shap_value": -0.7815
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 32.33,
+          "shap_value": -0.2825
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 1.2e-05,
+          "shap_value": 0.2142
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 0.0,
+          "shap_value": -0.1517
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.007847,
+          "shap_value": -0.0629
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 8.0,
+          "shap_value": 0.0332
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 790.609,
+          "shap_value": 0.0178
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000128,
+          "shap_value": -0.0018
+        }
+      ],
+      "adr_priority_score": 0.09,
+      "mass_kg": 18.0,
+      "shell_density": 8,
+      "altitude_km": 790.61,
+      "inclination": 74.1,
+      "object_type": "DEBRIS",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 25544,
+      "name": "ISS (ZARYA)",
+      "breakup_probability_90d": 0.0005,
+      "risk_level": "low",
+      "anomaly_score": 0.4968,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Lower-persistence altitude band (420 km)",
+        "Orbital inclination (51.6\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 6.3e-05,
+          "shap_value": -5.5232
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 419.824,
+          "shap_value": -1.1761
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 51.64,
+          "shap_value": -0.8228
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000516,
+          "shap_value": -0.7545
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -6.2e-05,
+          "shap_value": 0.6132
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 27.33,
+          "shap_value": -0.1855
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000223,
+          "shap_value": -0.1852
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 1.0,
+          "shap_value": -0.093
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0198
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.001
+        }
+      ],
+      "adr_priority_score": 210.0,
+      "mass_kg": 420000.0,
+      "shell_density": 1,
+      "altitude_km": 419.82,
+      "inclination": 51.64,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 34602,
+      "name": "IRIDIUM 33 DEB-1",
+      "breakup_probability_90d": 0.0004,
+      "risk_level": "low",
+      "anomaly_score": 0.5986,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Orbital inclination (86.4\u00b0) mitigates crossing frequency",
+        "Object classification (Debris) aligns with lower baseline breakup risk"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -7.9e-05,
+          "shap_value": -5.7047
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 86.38,
+          "shap_value": -0.8049
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 2.0,
+          "shap_value": -0.689
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -2.8e-05,
+          "shap_value": -0.4877
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 28.33,
+          "shap_value": -0.243
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000136,
+          "shap_value": -0.1847
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 0.0,
+          "shap_value": -0.0902
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 782.052,
+          "shap_value": -0.079
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.009507,
+          "shap_value": -0.0758
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 6.0,
+          "shap_value": 0.0381
+        }
+      ],
+      "adr_priority_score": 0.03,
+      "mass_kg": 12.0,
+      "shell_density": 6,
+      "altitude_km": 782.05,
+      "inclination": 86.38,
+      "object_type": "DEBRIS",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 44057,
+      "name": "ONEWEB-0012",
+      "breakup_probability_90d": 0.0003,
+      "risk_level": "low",
+      "anomaly_score": 0.768,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0013)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -0.000317,
+          "shap_value": -5.2195
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.0,
+          "shap_value": -1.4279
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.00125,
+          "shap_value": -1.125
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.1e-05,
+          "shap_value": -0.7333
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 87.9,
+          "shap_value": -0.4791
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 1200.387,
+          "shap_value": 0.258
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 1.0,
+          "shap_value": -0.0879
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 6.33,
+          "shap_value": 0.0327
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0163
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 1.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 0.04,
+      "mass_kg": 147.0,
+      "shell_density": 1,
+      "altitude_km": 1200.39,
+      "inclination": 87.9,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 44922,
+      "name": "STARLINK-1130",
+      "breakup_probability_90d": 0.0003,
+      "risk_level": "low",
+      "anomaly_score": 0.7116,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0001)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.000226,
+          "shap_value": -5.9287
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 3e-06,
+          "shap_value": -0.9986
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 6.5e-05,
+          "shap_value": -0.8122
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 53.05,
+          "shap_value": -0.6629
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 548.274,
+          "shap_value": -0.3596
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 3.9e-05,
+          "shap_value": 0.0503
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 5.33,
+          "shap_value": 0.0334
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": -0.0225
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0208
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 1.0,
+          "shap_value": 0.001
+        }
+      ],
+      "adr_priority_score": 0.31,
+      "mass_kg": 260.0,
+      "shell_density": 4,
+      "altitude_km": 548.27,
+      "inclination": 53.05,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 43689,
+      "name": "METOP-C",
+      "breakup_probability_90d": 0.0003,
+      "risk_level": "low",
+      "anomaly_score": 0.0751,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0002)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -1e-05,
+          "shap_value": -5.2189
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -3e-06,
+          "shap_value": -1.5861
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000232,
+          "shap_value": -0.9459
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.3e-05,
+          "shap_value": -0.6982
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.7,
+          "shap_value": -0.313
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 7.33,
+          "shap_value": 0.0327
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 816.693,
+          "shap_value": 0.0311
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.017
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 5.0,
+          "shap_value": -0.0095
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 6.13,
+      "mass_kg": 4085.0,
+      "shell_density": 5,
+      "altitude_km": 816.69,
+      "inclination": 98.7,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 44713,
+      "name": "STARLINK-1007",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.6916,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0002)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -0.000195,
+          "shap_value": -5.7578
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -0.0,
+          "shap_value": -1.1684
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000193,
+          "shap_value": -0.8074
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 53.05,
+          "shap_value": -0.6657
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 549.878,
+          "shap_value": -0.3582
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 3.4e-05,
+          "shap_value": -0.1296
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 6.33,
+          "shap_value": 0.0334
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": -0.0225
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0207
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 1.0,
+          "shap_value": 0.001
+        }
+      ],
+      "adr_priority_score": 0.21,
+      "mass_kg": 260.0,
+      "shell_density": 4,
+      "altitude_km": 549.88,
+      "inclination": 53.05,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 48900,
+      "name": "PLANETSCOPE-2401",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.6188,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0010)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -9.9e-05,
+          "shap_value": -5.216
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -1e-06,
+          "shap_value": -1.1472
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000994,
+          "shap_value": -0.9467
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 2.5e-05,
+          "shap_value": -0.6777
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 97.5,
+          "shap_value": -0.4959
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 500.367,
+          "shap_value": -0.3488
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 0.0,
+          "shap_value": -0.0597
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 4.33,
+          "shap_value": 0.0327
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0144
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 2.0,
+          "shap_value": -0.0095
+        }
+      ],
+      "adr_priority_score": 0.0,
+      "mass_kg": 5.5,
+      "shell_density": 2,
+      "altitude_km": 500.37,
+      "inclination": 97.5,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 20580,
+      "name": "HST (HUBBLE)",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.4834,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0004)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 8.1e-05,
+          "shap_value": -5.1914
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 1e-06,
+          "shap_value": -1.0914
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000422,
+          "shap_value": -0.7511
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.9e-05,
+          "shap_value": -0.6847
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 28.47,
+          "shap_value": -0.6619
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 530.203,
+          "shap_value": -0.3582
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 35.33,
+          "shap_value": -0.1855
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0181
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": -0.0046
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0009
+        }
+      ],
+      "adr_priority_score": 8.89,
+      "mass_kg": 11110.0,
+      "shell_density": 4,
+      "altitude_km": 530.2,
+      "inclination": 28.47,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 48274,
+      "name": "CSS (TIANHE)",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.463,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0004)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -0.000283,
+          "shap_value": -5.8819
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -1.9e-05,
+          "shap_value": -1.0696
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000444,
+          "shap_value": -0.8154
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 41.47,
+          "shap_value": -0.6696
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 390.081,
+          "shap_value": -0.3609
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 1.0,
+          "shap_value": -0.0985
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 4.33,
+          "shap_value": 0.0334
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0201
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 0.000165,
+          "shap_value": -0.0022
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.001
+        }
+      ],
+      "adr_priority_score": 13.2,
+      "mass_kg": 66000.0,
+      "shell_density": 1,
+      "altitude_km": 390.08,
+      "inclination": 41.47,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 22286,
+      "name": "SL-16 R/B (COSMOS 2228)",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.3894,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Orbital inclination (71.0\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -4.5e-05,
+          "shap_value": -6.1301
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 2e-06,
+          "shap_value": -1.5434
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 71.0,
+          "shap_value": -0.7712
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 33.33,
+          "shap_value": -0.2608
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.001819,
+          "shap_value": -0.1247
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 6.0,
+          "shap_value": 0.0398
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": -0.029
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 3.5e-05,
+          "shap_value": -0.0228
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 844.935,
+          "shap_value": 0.019
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0014
+        }
+      ],
+      "adr_priority_score": 9.96,
+      "mass_kg": 8300.0,
+      "shell_density": 6,
+      "altitude_km": 844.93,
+      "inclination": 71.0,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 23704,
+      "name": "SL-16 R/B (COSMOS 2322)",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.357,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Orbital inclination (71.0\u00b0) mitigates crossing frequency"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -4.8e-05,
+          "shap_value": -6.0356
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 3e-06,
+          "shap_value": -1.5382
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 71.01,
+          "shap_value": -0.7114
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 30.33,
+          "shap_value": -0.2608
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.001781,
+          "shap_value": -0.2058
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 2.9e-05,
+          "shap_value": -0.1457
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 848.497,
+          "shap_value": 0.0615
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 6.0,
+          "shap_value": 0.034
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 1.0,
+          "shap_value": -0.0081
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0014
+        }
+      ],
+      "adr_priority_score": 9.96,
+      "mass_kg": 8300.0,
+      "shell_density": 6,
+      "altitude_km": 848.5,
+      "inclination": 71.01,
+      "object_type": "ROCKET BODY",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 24277,
+      "name": "ADEOS-1 (MIDORI)",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.2469,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0003)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 4.3e-05,
+          "shap_value": -5.1356
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -1e-06,
+          "shap_value": -1.5531
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000326,
+          "shap_value": -0.9107
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 2.6e-05,
+          "shap_value": -0.7317
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.6,
+          "shap_value": -0.4675
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 29.33,
+          "shap_value": -0.1895
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 8.0,
+          "shap_value": 0.0447
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 796.704,
+          "shap_value": 0.0311
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0239
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 5.7,
+      "mass_kg": 3560.0,
+      "shell_density": 8,
+      "altitude_km": 796.7,
+      "inclination": 98.6,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 25994,
+      "name": "TERRA",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.1993,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0001)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 0.00019,
+          "shap_value": -5.2053
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 2e-06,
+          "shap_value": -1.4048
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 5e-05,
+          "shap_value": -0.9107
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 2.2e-05,
+          "shap_value": -0.6982
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.21,
+          "shap_value": -0.4675
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 26.33,
+          "shap_value": -0.1757
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 705.201,
+          "shap_value": -0.0617
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0168
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 3.0,
+          "shap_value": -0.0041
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 2.92,
+      "mass_kg": 4864.0,
+      "shell_density": 3,
+      "altitude_km": 705.2,
+      "inclination": 98.21,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 27386,
+      "name": "ENVISAT",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.0993,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0001)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 6.2e-05,
+          "shap_value": -5.1585
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": 0.0,
+          "shap_value": -1.4515
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.000101,
+          "shap_value": -0.9107
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.7e-05,
+          "shap_value": -0.6982
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.4,
+          "shap_value": -0.4675
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 23.33,
+          "shap_value": -0.1757
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 766.069,
+          "shap_value": -0.0617
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.0167
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 5.0,
+          "shap_value": -0.0041
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 7.8,
+      "mass_kg": 7800.0,
+      "shell_density": 5,
+      "altitude_km": 766.07,
+      "inclination": 98.4,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 39084,
+      "name": "LANDSAT 8",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.0533,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0001)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": 5.3e-05,
+          "shap_value": -5.2063
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -4e-06,
+          "shap_value": -1.4806
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 5e-05,
+          "shap_value": -0.9459
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.6e-05,
+          "shap_value": -0.6982
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.2,
+          "shap_value": -0.4718
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 12.33,
+          "shap_value": -0.0993
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 704.986,
+          "shap_value": -0.0617
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.017
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 3.0,
+          "shap_value": -0.0095
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 1.57,
+      "mass_kg": 2623.0,
+      "shell_density": 3,
+      "altitude_km": 704.99,
+      "inclination": 98.2,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    },
+    {
+      "norad_id": 39634,
+      "name": "SENTINEL-1A",
+      "breakup_probability_90d": 0.0002,
+      "risk_level": "low",
+      "anomaly_score": 0.013,
+      "anomaly_flag": false,
+      "top_reasons": [
+        "Stable orbital mean motion over the last 30 days",
+        "Stable B* drag coefficient over the last 30 days",
+        "Near-circular orbital eccentricity (0.0001)"
+      ],
+      "shap_contributions": [
+        {
+          "feature": "mean_motion_drift_30d",
+          "label": "30-day mean motion drift",
+          "value": -1e-06,
+          "shap_value": -5.2331
+        },
+        {
+          "feature": "bstar_30d_change",
+          "label": "30-day B* drag shift",
+          "value": -1e-06,
+          "shap_value": -1.4806
+        },
+        {
+          "feature": "eccentricity",
+          "label": "Orbital eccentricity",
+          "value": 0.00014,
+          "shap_value": -0.9459
+        },
+        {
+          "feature": "bstar",
+          "label": "Ballistic drag term B*",
+          "value": 1.5e-05,
+          "shap_value": -0.6982
+        },
+        {
+          "feature": "inclination",
+          "label": "Orbital inclination (deg)",
+          "value": 98.18,
+          "shap_value": -0.4718
+        },
+        {
+          "feature": "altitude_km",
+          "label": "Orbital altitude (km)",
+          "value": 692.818,
+          "shap_value": -0.0617
+        },
+        {
+          "feature": "age_years",
+          "label": "On-orbit age (years)",
+          "value": 11.33,
+          "shap_value": 0.028
+        },
+        {
+          "feature": "object_type",
+          "label": "Object class (Payload/R/B/Debris)",
+          "value": 0.0,
+          "shap_value": 0.017
+        },
+        {
+          "feature": "shell_density",
+          "label": "Shell congestion (\u00b125 km)",
+          "value": 4.0,
+          "shap_value": -0.0095
+        },
+        {
+          "feature": "rcs_size",
+          "label": "Radar cross-section class",
+          "value": 2.0,
+          "shap_value": 0.0013
+        }
+      ],
+      "adr_priority_score": 1.84,
+      "mass_kg": 2300.0,
+      "shell_density": 4,
+      "altitude_km": 692.82,
+      "inclination": 98.18,
+      "object_type": "PAYLOAD",
+      "model_version": "astrea-xgb-if-v1.0",
+      "model_available": true
+    }
+  ]
+}
